@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Habit Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #f3e5f5, #e1bee7);
+      text-align: center;
+      color: #4a148c;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #ba68c8;
+      padding: 20px;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px;
+    }
+    .habit {
+      margin: 15px;
+      text-align: center;
+    }
+    svg {
+      transform: rotate(-90deg);
+    }
+    circle {
+      fill: none;
+      stroke-width: 12;
+    }
+    .bg {
+      stroke: #e1bee7;
+    }
+    .progress {
+      stroke: #ab47bc;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 20px;
+      background-color: #ba68c8;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #8e24aa;
+    }
+    a.back {
+      display: inline-block;
+      margin: 20px auto;
+      padding: 12px 20px;
+      background-color: #ce93d8;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    a.back:hover {
+      background-color: #ab47bc;
+    }
+    .tips {
+      margin: 30px auto;
+      max-width: 600px;
+      background: #f8f1fb;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .tips h2 {
+      color: #8e24aa;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .tips ul {
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header>📋 Habit Tracker</header>
+  <div class="container" id="habitContainer"></div>
+  <a href="index.html" class="back">⬅ Back to Home</a>
+
+  <!-- Tips Section -->
+  <div class="tips">
+    <h2>🌸 Tips for Using This App 🌸</h2>
+    <ul>
+      <li>Focus on your 5 key habits daily.</li>
+      <li>Click the ➕ button each time you complete a habit — it fills your circle.</li>
+      <li>Start small with +10% progress steps.</li>
+      <li>Check your tracker at the end of the day to reflect.</li>
+      <li>Try to reach 100% and reward yourself 🎉!</li>
+    </ul>
+  </div>
+
+  <script>
+    const habits = ["Drink Water", "Exercise", "Healthy Meal", "Study", "Early Sleep"];
+    const container = document.getElementById('habitContainer');
+
+    habits.forEach(habit => {
+      let progress = 0;
+      const habitDiv = document.createElement('div');
+      habitDiv.classList.add('habit');
+      habitDiv.innerHTML = `
+        <svg width="120" height="120">
+          <circle class="bg" cx="60" cy="60" r="50"></circle>
+          <circle class="progress" cx="60" cy="60" r="50"
+            stroke-dasharray="${2 * Math.PI * 50}"
+            stroke-dashoffset="${2 * Math.PI * 50}">
+          </circle>
+        </svg>
+        <p>${habit}</p>
+        <button>+10%</button>
+      `;
+      const circle = habitDiv.querySelector('.progress');
+      const button = habitDiv.querySelector('button');
+
+      button.addEventListener('click', () => {
+        if (progress < 100) progress += 10;
+        circle.style.strokeDashoffset = (2 * Math.PI * 50) * (1 - progress / 100);
+      });
+
+      container.appendChild(habitDiv);
+    });
+  </script>
+</body>
+</html>
